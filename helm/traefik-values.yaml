@@ -1,0 +1,25 @@
+deployment:
+  kind: DaemonSet
+
+hostNetwork: true
+
+updateStrategy:
+  type: RollingUpdate
+  rollingUpdate:
+    maxUnavailable: 1
+    maxSurge: 0
+
+ports:
+  web:
+    port: 80
+    exposedPort: 80
+    protocol: TCP
+  websecure:
+    port: 443
+    exposedPort: 443
+    protocol: TCP
+
+providers:
+  kubernetesIngress:
+    enabled: true
+    ingressClass: traefik
